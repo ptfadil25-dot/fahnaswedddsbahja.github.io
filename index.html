@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding Invitation of Fahnas & Bahja</title>
+    <style>
+        /* Importing Fancy Calligraphy Script alongside Regal Serif fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap');
+
+        :root {
+            --primary-dark: #1E3322; /* Royal Islamic Emerald Green */
+            --accent-gold: #C5A059;  /* Elegant Metallic Gold Accent */
+            --bg-cream: #FAF6F0;     /* Soft Premium Ivory Cream */
+            --card-ivory: #FFFFFF;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Lora', 'Georgia', serif;
+            background-color: var(--bg-cream);
+            color: var(--primary-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* FRONT COVER PAGE */
+        .front-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            background: linear-gradient(rgba(18, 34, 21, 0.95), rgba(30, 51, 34, 0.98)), 
+                        url('https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1000&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            box-sizing: border-box;
+            padding: 30px;
+        }
+
+        /* Outer Frame Border for Cover */
+        .front-cover::before {
+            content: "";
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 2px solid var(--accent-gold);
+            pointer-events: none;
+        }
+
+        /* Inner Accent Frame Border for Cover */
+        .front-cover::after {
+            content: "";
+            position: absolute;
+            top: 28px; left: 28px; right: 28px; bottom: 28px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+
+        .cover-content {
+            text-align: center;
+            z-index: 1001;
+        }
+
+        .monogram {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 5.5rem;
+            color: var(--accent-gold);
+            margin: 0 0 10px 0;
+            line-height: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .cover-title {
+            font-family: 'Cinzel', serif;
+            color: #FAF6F0;
+            font-size: 0.85rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin: 0 0 40px 0;
+            font-weight: 500;
+        }
+
+        .cover-names {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            font-weight: 400;
+        }
+
+        .cover-and {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.5rem;
+            color: #FAF6F0;
+            display: block;
+            margin: -5px 0;
+        }
+
+        .open-btn {
+            font-family: 'Cinzel', serif;
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 14px 35px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 50px;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.1);
+        }
+
+        .open-btn:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            box-shadow: 0 0 25px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Class injected via Javascript to fade out the cover screen smoothly */
+        .front-cover.hidden {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+
+        /* MAIN APPLICATION WRAPPER */
+        .wrapper {
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 20px;
+            background: linear-gradient(rgba(250, 246, 240, 0.85), rgba(250, 246, 240, 0.85)), 
+                        url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            border: 12px solid var(--primary-dark);
+            position: relative;
+        }
+
+        .invitation-card {
+            background: var(--card-ivory);
+            padding: 45px 25px;
+            box-shadow: 0 20px 50px rgba(30, 51, 34, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            max-width: 440px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        /* CARD FRAME BORDERS */
+        .invitation-card::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* IN-CARD FLORAL DESIGN EMBELLISHMENTS (CSS Based Art) */
+        .floral-corner {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .top-left {
+            top: 15px; left: 15px;
+            border-top: 2px solid var(--accent-gold);
+            border-left: 2px solid var(--accent-gold);
+            background: radial-gradient(circle at top left, var(--accent-gold) 10%, transparent 60%);
+        }
+        .bottom-right {
+            bottom: 15px; right: 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            border-right: 2px solid var(--accent-gold);
+            background: radial-gradient(circle at bottom right, var(--accent-gold) 10%, transparent 60%);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .bismillah {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .blessing-text { 
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem; 
+            letter-spacing: 3px; 
+            text-transform: uppercase;
+            margin: 0 0 20px 0; 
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .sub-invite {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            color: #55665A;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Fancy Calligraphy style for names */
+        h1 { 
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.8rem; 
+            margin: 0; 
+            font-weight: 400; 
+            color: var(--primary-dark);
+            text-transform: none;
+            line-height: 1;
+        }
+
+        .and-sign {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            display: block;
+            margin: -5px 0 -10px 0;
+            text-transform: lowercase;
+        }
+
+        /* NEW RESTRUCTURED DATE & TIME BOX (STACKED VERTICALLY) */
+        .date-time-box {
+            margin: 30px auto;
+            border-top: 1px solid rgba(214, 199, 189, 0.6);
+            border-bottom: 1px solid rgba(214, 199, 189, 0.6);
+            padding: 18px 0;
+            max-width: 280px;
+        }
+
+        .year-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 6px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .date-main {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+        }
+
+        .day-text {
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #7A8E83;
+            margin-top: 2px;
+        }
+
+        .time-text {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--primary-dark);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .btn {
+            font-family: 'Cinzel', serif;
+            background-color: var(--primary-dark);
+            color: #FAF6F0;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border: 1px solid var(--primary-dark);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover { 
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* LOCATION OVERLAY SCREEN */
+        .location-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 51, 34, 0.96); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .location-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .venue-card {
+            background: var(--card-ivory);
+            padding: 45px 30px;
+            border: 1px solid var(--accent-gold);
+            max-width: 400px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .location-overlay.active .venue-card {
+            transform: scale(1);
+        }
+
+        .venue-card::before {
+            content: "";
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+
+        .badge {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .venue-card h3 {
+            font-family: 'Cinzel', serif;
+            margin: 0 0 20px 0;
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+        }
+
+        .details-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 6px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .note {
+            font-size: 0.95rem;
+            color: #55665A;
+            margin: 25px 0;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .maps-link {
+            font-family: 'Cinzel', serif;
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 12px 28px;
+            border: 1px solid var(--primary-dark);
+            transition: all 0.2s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .maps-link:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .close-btn {
+            font-family: 'Cinzel', serif;
+            background: transparent;
+            border: none;
+            color: #7A8E83;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+        
+        .close-btn:hover {
+            color: #C5A059;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LUXURY FRONT COVER OPENING SCREEN -->
+    <div class="front-cover" id="coverScreen">
+        <div class="cover-content">
+            <div class="monogram">F&B</div>
+            <p class="cover-title">Wedding Invitation</p>
+            
+            <div class="cover-names">Fahnas</div>
+            <span class="cover-and">and</span>
+            <div class="cover-names" style="margin-bottom: 20px;">Bahja</div>
+            
+            <button class="open-btn" onclick="openInvitation()">Open Invitation</button>
+        </div>
+    </div>
+
+    <!-- MAIN CARD WRAPPER WITH BACKGROUND FLORAL IMAGERY -->
+    <div class="wrapper">
+        <div class="invitation-card">
+            <!-- Graphical Corner Framing Designs -->
+            <div class="floral-corner top-left"></div>
+            <div class="floral-corner bottom-right"></div>
+            
+            <div class="card-content">
+                <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+                <p class="blessing-text">In the name of Allah, the Most Beneficent, the Most Merciful</p>
+                
+                <p class="sub-invite">We, along with our families, warmly invite you to share in our joy as we celebrate the Nikah ceremony of</p>
+                
+                <h1>Fahnas</h1>
+                <span class="and-sign">and</span>
+                <h1>Bahja</h1>
+                
+                <p style="font-style: italic; font-size: 0.95rem; color: #55665A; margin-top: 15px;">
+                    Please join us on this blessed occasion to shower your valuable presence and Duas upon us.
+                </p>
+
+                <!-- UPDATED STACKED LAYOUT -->
+                <div class="date-time-box">
+                    <div class="year-text">2026</div>
+                    <div class="date-main">August 2</div>
+                    <div class="day-text">Sunday</div>
+                    <div class="time-text">11:00 AM – 3:00 PM</div>
+                </div>
+
+                <button class="btn" onclick="toggleLocation(true)">View Venue &amp; Route</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCATION OVERLAY PAGE -->
+    <div class="location-overlay" id="locationPage">
+        <div class="venue-card">
+            <span class="badge">The Venue Location</span>
+            <h3>Emerald Palace</h3>
+            
+            <p class="details-text">Kurukkol Kunnu, Vailathur, Tirur</p>
+            <p class="details-text"><strong>Feast Timings:</strong> 11:00 AM to 3:00 PM</p>
+            
+            <p class="note">"May Allah bless you, and surround you with blessings, and bring you both together in total goodness and harmony."</p>
+            
+            <a class="maps-link" href="https://maps.app.goo.gl/TxEy1E2fggaFLNVaA" target="_blank">📍 Open in Google Maps</a>
+            
+            <button class="close-btn" onclick="toggleLocation(false)">✕ Return to Invitation</button>
+        </div>
+    </div>
+
+    <script>
+        function openInvitation() {
+            const cover = document.getElementById('coverScreen');
+            cover.classList.add('hidden');
+        }
+
+        function toggleLocation(show) {
+            const overlay = document.getElementById('locationPage');
+            if (show) {
+                overlay.classList.add('active');
+            } else {
+                overlay.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
